@@ -28,6 +28,18 @@ def char_tier(c: str, levels: dict[str, int], gb18030: set[str]) -> str:
     return tier_of(c, levels, gb18030) or "other"
 
 
+def dedup(items: list[tuple[int, Row]], key, weight) -> list[tuple[int, Row]]:
+    """同键只留权重最高的一条（平权留先出现者），其余位置不变。"""
+    best: dict = {}
+    for i, (_, r) in enumerate(items):
+        k = key(r)
+        w = parse_weight(weight(r)) or 0
+        if k not in best or w > best[k][1]:
+            best[k] = (i, w)
+    keep = {i for i, _ in best.values()}
+    return [x for i, x in enumerate(items) if i in keep]
+
+
 def build_dropped(code: str, text: str) -> str | None:
     """构建期必被 gen_dict 过滤的行（见 gen_dict.toml 的 filter 与 drop_rules），不迁入本仓。"""
     if code.startswith("z"):
@@ -91,6 +103,9 @@ def main() -> int:
             overrides.append(Row([t, c, w, s]))
     # 词表按 jidian 原行序存放：它是方案无关的，不该带着五笔编码序
     base.sort(key=lambda x: x[0])
+    n_base = len(base)
+    base = dedup(base, key=lambda r: r.col(0), weight=lambda r: r.col(1))
+    base_dups = n_base - len(base)
 
     for tier, rows in tiers.items():
         if rows:
@@ -155,6 +170,12 @@ def main() -> int:
                ["text", "weight"], words_extra, version_hdr)
     write_rime(out / "schemes/wubi86/extra_codes.dict.yaml", "wubi86_extra_codes",
                "五笔86 下替换规则码的扩展词编码", ["text", "code"], extra_codes_rows, version_hdr)
+    # emoji 同码同字（忽略 FE0F）只留权重最高的一条，与 gen_dict 的 dedup_emoji_entries 相同
+    n_emoji = len(coded["emoji"])
+    coded["emoji"] = [r for _, r in dedup(list(enumerate(coded["emoji"])),
+                                          key=lambda r: (r.col(1), r.col(0).replace("\ufe0f", "")),
+                                          weight=lambda r: r.col(2))]
+    emoji_dups = n_emoji - len(coded["emoji"])
     for cat, rows in coded.items():
         write_rime(out / f"schemes/wubi86/{cat}.dict.yaml", f"wubi86_{cat}", f"五笔86 扩展 · {cat}",
                    ["text", "code", "weight"], rows, version_hdr)
@@ -178,16 +199,16 @@ def main() -> int:
 
     # ── 分区自检 ──────────────────────────────────────────
     n_chars = sum(len(v) for v in tiers.values())
-    total = n_chars + len(base) + len(overrides)
+    total = n_chars + len(base) + base_dups + len(overrides)
     ok = total == len(kept)
     n_extra_out = sum(1 for r in words_extra if r.group is None) + sum(len(v) for v in coded.values())
-    ok &= n_extra_out + len(extra_dropped) == n_extra
+    ok &= n_extra_out + emoji_dups + len(extra_dropped) == n_extra
     print(f"主表: 原 {len(main_rows)}，构建期过滤 {sum(dropped.values())} {dict(dropped)}")
     print(f"  单字 {n_chars} {{{', '.join(f'{k}: {len(v)}' for k, v in tiers.items())}}}")
-    print(f"  词组(规则码) {len(base)}  overrides {len(overrides)}")
+    print(f"  词组(规则码) {len(base)}（去重 {base_dups}）  overrides {len(overrides)}")
     print(f"扩展: 原 {n_extra} → 词 {n_extra_out - sum(len(v) for v in coded.values())}"
           f"（替换码 {len(extra_codes_rows)}）+ " + ", ".join(f"{k} {len(v)}" for k, v in coded.items())
-          + f"，剔除 {len(extra_dropped)} {extra_dropped}")
+          + f"（emoji 去重 {emoji_dups}），剔除 {len(extra_dropped)} {extra_dropped}")
     print(f"行政区域: {n_dist}")
     print("partition OK" if ok else "✗ partition FAILED")
     return 0 if ok else 1

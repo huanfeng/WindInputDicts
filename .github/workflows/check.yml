@@ -1,0 +1,25 @@
+name: check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 校验脚本自测
+        run: python3 -I -m unittest discover -s tools -p "test_*.py"
+      - name: 下载字表（单字分级归属检查用）
+        run: |
+          mkdir -p .charsets
+          curl -fsSL -o .charsets/common_han.yaml \
+            https://raw.githubusercontent.com/huanfeng/WindInput/main/data/charsets/common_han.yaml
+          curl -fsSL -o .charsets/gb18030-2000.txt \
+            "https://raw.githubusercontent.com/zispace/hanzi-chars/6970aa7e4030253e22accfa5297d7e292d75a597/data-charset/GB%2018030-2000.txt"
+      - name: 校验数据
+        run: python3 -I tools/check.py --common-han .charsets/common_han.yaml --gb18030 .charsets/gb18030-2000.txt

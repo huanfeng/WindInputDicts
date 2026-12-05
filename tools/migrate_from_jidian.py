@@ -17,46 +17,15 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from charsets import load_charlist, load_levels, tier_of  # noqa: E402
 from dictfmt import (Row, build_char_codes, build_full_codes, canonical_key, classify, encode_phrase, is_han,  # noqa: E402
                      parse_weight, read_rime, write_rime)
 
 CHAR_COLS = ["text", "code", "weight", "stem"]
 
 
-def load_levels(common_han: Path) -> dict[str, int]:
-    lv, cur = {}, 0
-    for line in common_han.read_text(encoding="utf-8").splitlines():
-        if line.startswith("# 一级"):
-            cur = 1
-        elif line.startswith("# 二级"):
-            cur = 2
-        elif line.startswith("# 三级"):
-            cur = 3
-        elif cur and line and not line.startswith("#"):
-            lv[line.strip()] = cur
-    return lv
-
-
-def load_charlist(path: Path) -> set[str]:
-    s = set()
-    for line in path.read_text(encoding="utf-8-sig").splitlines():
-        if line.startswith("#"):
-            continue
-        s.update(c for c in line if is_han(c))
-    return s
-
-
 def char_tier(c: str, levels: dict[str, int], gb18030: set[str]) -> str:
-    if c in levels:
-        return f"level{levels[c]}"
-    try:
-        if len(c.encode("gbk")) == 2:
-            return "gbk"
-    except UnicodeEncodeError:
-        pass
-    if c in gb18030:
-        return "gb18030"
-    return "other"
+    return tier_of(c, levels, gb18030) or "other"
 
 
 def build_dropped(code: str, text: str) -> str | None:

@@ -987,6 +987,7 @@ version: "2026.12.05"
 孞	bnu	10
 恥	bny	10
 隣	boqh	10
+隣	boqh	1
 阦	boy	10
 褧	boye	10
 孮	bpfi	10
@@ -2469,6 +2470,7 @@ version: "2026.12.05"
 糓	fpgc	40
 豰	fpgc	20
 轂	fpgc	10
+嗀	fpgc	1
 塜	fpge	20
 霥	fpge	10
 塇	fpgg	30
@@ -3002,6 +3004,7 @@ version: "2026.12.05"
 謷	gqty	10
 亙	gqug	10
 殕	gquk	10
+兀	gqv	1
 肂	gqvh	10
 殔	gqvi	10
 飱	gqwe	10
@@ -6295,6 +6298,7 @@ version: "2026.12.05"
 怉	nqnn	10
 恟	nqqb	10
 恀	nqqy	10
+愡	nqrn	1
 惂	nqvg	20
 懰	nqyj	10
 習	nrf	10
@@ -10432,6 +10436,7 @@ version: "2026.12.05"
 秗	ttdy	10
 筕	ttfh	10
 秊	ttfj	10
+秊	ttfj	1
 穳	ttfm	20
 籫	ttfm	10
 秏	ttfn	10
@@ -11086,6 +11091,7 @@ version: "2026.12.05"
 疒	uygg	10
 丬	uygh	10
 閔	uyi	10
+凉	uyiy	1
 癠	uyjd	10
 癝	uyli	10
 凜	uylt	20
@@ -13064,6 +13070,7 @@ version: "2026.12.05"
 亯	yjf	10
 鄽	yjfb	10
 裏	yjfe	10
+裏	yjfe	1
 斉	yjff	10
 斎	yjfi	10
 剤	yjfj	10
@@ -13436,6 +13443,7 @@ version: "2026.12.05"
 欴	yvcw	10
 詉	yvcy	10
 郞	yveb	20
+郎	yveb	1
 鷛	yveo	10
 詪	yvey	10
 旔	yvfp	10

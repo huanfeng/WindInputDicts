@@ -1,0 +1,62 @@
+# 清风输入法词库源数据 · MIT 许可（见仓库根目录 LICENSE / NOTICE.md）
+---
+name: wubi86_extra_codes
+note: "五笔86 下替换规则码的扩展词编码"
+columns: [text, code]
+version: "2026.12.05"
+...
+曼岛TT	jqtt
+双D扣	cdrk
+九号E125	vtkg
+九号E200p	vtkg
+九号E200p mk2	vtkg
+九号E300p	vtkg
+你好，李焕英	soam
+盖·里奇	ujds
+无骨无花，无我无他	fmfw
+U盘	utel
+L/百公里	imdi
+UP主	upyg
+日有所思，夜有所梦	jdrs
+青青子衿，悠悠我心	ggbp
+毁天灭地	eggf
+发饰	vqn
+维C	xwc
+N号房	nkyn
+众	cccc
+厽	cccc
+刕	cccc
+㐂	cccc
+孨	cccc
+品	cccc
+姦	cccc
+森	cccc
+歮	cccc
+鑫	cccc
+淼	cccc
+尛	cccc
+焱	cccc
+垚	cccc
+壵	cccc
+惢	cccc
+𡘙	cccc
+猋	cccc
+犇	cccc
+掱	cccc
+舙	cccc
+晶	cccc
+瞐	cccc
+𤾩	cccc
+皛	cccc
+畾	cccc
+磊	cccc
+毳	cccc
+鱻	cccc
+驫	cccc
+骉	cccc
+羴	cccc
+矗	cccc
+䆐	cccc
+飝	cccc
+龘	cccc
+麤	cccc

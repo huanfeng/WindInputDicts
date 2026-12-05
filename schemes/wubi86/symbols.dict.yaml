@@ -1,0 +1,15 @@
+# 清风输入法词库源数据 · MIT 许可（见仓库根目录 LICENSE / NOTICE.md）
+---
+name: wubi86_symbols
+note: "五笔86 扩展 · symbols"
+columns: [text, code, weight]
+version: "2026.12.05"
+...
+℃	ijya
+×	cykg
+°	qeya
+⭐	ggjt
+⭐	jtjt
+²	guyy
+³	uuyy
+Ω	aqvx

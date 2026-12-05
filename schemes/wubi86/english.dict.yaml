@@ -1,0 +1,113 @@
+# 清风输入法词库源数据 · MIT 许可（见仓库根目录 LICENSE / NOTICE.md）
+---
+name: wubi86_english
+note: "五笔86 扩展 · english"
+columns: [text, code, weight]
+version: "2026.12.05"
+...
+AION	aion
+CarPlay	carp
+CBR500R	cbr
+GoPro	gop
+GSX250R	gsx
+CBR650R	cbr	10
+Ninja400	ninj
+Ninja650	ninj
+<kbd></kbd>	kbd
+L/100km	dwjf
+Thunder	thun
+%RH	ijya
+Web	web	100
+FinalCutPro	fina
+app	app
+AirPods	airp
+AirPods Pro	airp
+AirPower	airp
+iPadOS	ipad	19
+AirDrop	aird	20
+Siri	siri
+iPadPro	ipad	19
+AirTag	airt
+ABS	abs
+AGV	agv	20
+Wikipedia	wiki
+Wiki	wiki
+Apple Watch	appl
+iCloud	iclo
+Pro	pro	20
+Max	max	20
+Plus	plu	20
+Plus	plus	20
+GoPro	gopr	20
+github	git
+github	gith
+ETC	etc
+PhotoShop	ps
+USB-C	usb
+USB	usb	20
+C-C	cc
+WiFi	wifi
+MagSafe	mag
+MagSafe	mags
+iMessage	imes
+MacStudio	macs
+AppleCare	ac	12
+GPS	gps
+Apple Watch	apw	9
+iMac	imac	20
+MacMini	macm
+Android	andr
+AndroidStudio	andr
+APK	apk	9
+apk	apk	8
+emoji	emo
+emoji	emoj
+DIDO	dido
+Honda	hond
+bilibili	bili	20
+GPU	gpu	20
+CPU	cpu	20
+api	api
+FlipperZero	flip
+Flipper	flip
+IT	it	5
+BlackBerry	bb	5
+FM	fm	5
+bluetooth	bt	15
+Google	goo	20
+Google	goog	20
+HDMI	hdm
+HDMI	hdmi
+Swift	swif
+SwiftUI	swif
+CAD	cad
+BRZ	brz
+PDF	pdf
+Adobe	adob	20
+CCTV	cctv
+MiyooA30	miyo
+AI	ai
+USB-C	usbc
+RFID	rfid
+HiFi	hif	20
+HiFi	hifi	20
+JetBrains	jetb	10
+PyCharm	pych	10
+WebStorm	webs
+Apex	apex
+Ulanzi	ulan
+MiyooMini+	miyo
+Miyoo	miyo
+Trimui Smart Pro	trim
+Trimui Bricks	trim
+TrimUI	trim	20
+axios	axio
+Capacitor	capa
+bash	bash
+vue	vue
+Vue	vue	2
+NPM	npm	2
+uniapp	unia
+AM	am
+Kotlin	kot
+ElementUI	elem

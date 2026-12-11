@@ -1,7 +1,9 @@
 # 清风输入法词库源数据
 
-[清风输入法](https://github.com/huanfeng/WindInput)内置五笔 86 码表的源数据，派生自
+[清风输入法](https://github.com/huanfeng/WindInput)五笔 86 码表的源数据，派生自
 [rime-wubi86-jidian](https://github.com/KyleBing/rime-wubi86-jidian)，在本仓独立维护。整仓 [MIT](LICENSE) 许可，来源见 [NOTICE](NOTICE.md)。
+
+> **状态：建设中。** 清风当前发行版的五笔词库仍直接取自 rime-wubi86-jidian；本仓数据达到可替换的程度后才会切换。
 
 本仓存的是**源数据**，不是输入法直接加载的词库。清风构建时由 `wind-tools/gen_dict` 读取本仓，
 按词频赋权、做简码分层后生成发行词库。
@@ -56,7 +58,7 @@ tools/                    迁移、导入与校验脚本（只用 Python 3 标�
 
 ## 验证
 
-在清风主仓里用本仓生成词库：
+在清风主仓的 `feat/wubi-dict-source` 分支里用本仓生成词库（尚未合入 main）：
 
 ```sh
 WIND_DICTS_DIR=/path/to/WindInputDicts ./scripts/dev.sh gen-data

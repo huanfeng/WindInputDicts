@@ -1,6 +1,7 @@
 # 数据来源与许可
 
-本仓库全部内容采用 [MIT](LICENSE) 许可。
+本仓库入库的内容全部采用 [MIT](LICENSE) 许可。作为 Release 附件发布的拼音词库不在此列，
+采用 CC BY-SA 4.0，来源见 [pinyin/LICENSE-release.md](pinyin/LICENSE-release.md)。
 
 ## rime-wubi86-jidian
 
@@ -28,5 +29,6 @@
 ## 不收录的数据
 
 GPL、LGPL、CC BY-SA 等著佐权许可的数据，以及来源或许可不明的数据，**不得**进入本仓库。
+`pinyin/` 只收生成脚本和自行整理的修正表，用到的语料在生成时下载，产物只放 Release。
 清风输入法中基于白霜拼音（GPL-3.0）派生的五笔补充词库、按白霜词频重新赋权的产物，都在
 清风主仓构建时生成，不在本仓库中。

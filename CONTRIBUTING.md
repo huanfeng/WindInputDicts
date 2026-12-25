@@ -1,5 +1,7 @@
 # 参与维护
 
+以下是五笔部分。拼音词库的读音修正见 [pinyin/README.md](pinyin/README.md)。
+
 ## 补词
 
 1. 新词写进 `words/extra.dict.yaml` 里合适的 `## 分组`，一行一个词。只写文字即可，五笔编码由构建按规则生成。

@@ -1,11 +1,15 @@
 # 清风输入法词库源数据
 
-[清风输入法](https://github.com/huanfeng/WindInput)五笔 86 码表的源数据，派生自
-[rime-wubi86-jidian](https://github.com/KyleBing/rime-wubi86-jidian)，在本仓独立维护。整仓 [MIT](LICENSE) 许可，来源见 [NOTICE](NOTICE.md)。
+[清风输入法](https://github.com/huanfeng/WindInput)的词库数据，整仓 [MIT](LICENSE) 许可，来源见 [NOTICE](NOTICE.md)：
 
-> **状态：建设中。** 清风当前发行版的五笔词库仍直接取自 rime-wubi86-jidian；本仓数据达到可替换的程度后才会切换。
+- **拼音词库**：生成脚本和修正表，见 [pinyin/](pinyin/README.md)。生成的词库在
+  [Release](https://github.com/huanfeng/WindInputDicts/releases) 里，许可另计（CC BY-SA 4.0）。
+- **五笔 86 码表**的源数据，派生自 [rime-wubi86-jidian](https://github.com/KyleBing/rime-wubi86-jidian)，在本仓独立维护。
+  以下各节说的都是它。
 
-本仓存的是**源数据**，不是输入法直接加载的词库。清风构建时由 `wind-tools/gen_dict` 读取本仓，
+> **五笔部分的状态：建设中。** 清风当前发行版的五笔词库仍直接取自 rime-wubi86-jidian；本仓数据达到可替换的程度后才会切换。
+
+五笔部分存的是**源数据**，不是输入法直接加载的词库。清风构建时由 `wind-tools/gen_dict` 读取本仓，
 按词频赋权、做简码分层后生成发行词库。
 
 ## 目录结构
@@ -25,6 +29,7 @@ schemes/wubi86/           五笔 86 专属数据
   overrides.dict.yaml       主表里规则推不出的条目：容错码、简码词、非汉字
   extra_codes.dict.yaml     扩展词在五笔 86 下替换规则码的编码
   emoji / english / symbols 自带编码的扩展条目
+pinyin/                   拼音词库的生成脚本，见其中的 README
 tools/                    迁移、导入与校验脚本（只用 Python 3 标准库）
 ```
 

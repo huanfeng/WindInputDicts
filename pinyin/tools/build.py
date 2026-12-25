@@ -10,6 +10,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from common import PINYIN_DIR, read_lines, read_rime
+from tones import Tones
 
 SIZE = 760_000  # 词条总数
 COMMON = 100_000  # 「常用词」收多少
@@ -162,16 +163,25 @@ def select(work: Path, readings: Readings):
 
 
 def main(work: Path, out: Path):
-    libs, scale = select(work, Readings(work / "src/wanxiang/dicts"))
+    dicts = work / "src/wanxiang/dicts"
+    libs, scale = select(work, Readings(dicts))
+    tones = Tones(dicts, {r[0] for rows in libs.values() for r in rows})
+    how, missing = Counter(), []
     out.mkdir(parents=True, exist_ok=True)
     count = Counter()
     for name, title in LIBS.items():
         k, least = (scale * CHAR_SCALE, 0) if name == "char" else (scale, 1)
         with open(out / f"{name}.dict.yaml", "w") as f:
-            f.write(f"---\n# {title}。来源与许可见 LICENSE.md\nname: {name}\nversion: \"1\"\nsort: by_weight\n...\n")
+            f.write(f"---\n# {title}。来源与许可见 LICENSE.md\nname: {name}\nversion: \"1\"\nsort: by_weight\ncolumns: [text, code, weight, tone]\n...\n")
             for w, p, v in sorted(libs[name], key=lambda r: (-r[2], r[0], r[1])):
-                f.write(f"{w}\t{p}\t{max(least, round(v * k))}\n")
+                tone, exact = tones.of(w, p)
+                how["原注" if exact else "拼出" if tone else "缺"] += 1
+                if not tone:
+                    missing.append(f"{w}\t{p}")
+                f.write(f"{w}\t{p}\t{max(least, round(v * k))}\t{tone}\n")
                 count[name] += 1
+    (work / "no_tone.tsv").write_text("".join(f"{x}\n" for x in missing))
+    print("声调：" + "，".join(f"{k} {n}" for k, n in how.items()) + "；缺的列在 no_tone.tsv")
     print("，".join(f"{LIBS[k].split('（')[0]} {n}" for k, n in count.items()))
 
 
